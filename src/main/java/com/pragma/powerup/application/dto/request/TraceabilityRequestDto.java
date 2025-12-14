@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 
+import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
@@ -24,6 +25,7 @@ public class TraceabilityRequestDto {
 
     @Schema(description = "Correo electronico del cliente", example = "cliente@gmail.com")
     @NotBlank(message = "El correo electronico del cliente es obligatorio")
+    @Email
     @JsonProperty("correo_cliente")
     private String clientEmail;
 
@@ -49,6 +51,7 @@ public class TraceabilityRequestDto {
 
     @Schema(description = "Correo electronico del empleado", example = "empleado@gmail.com")
     @NotBlank(message = "El correo electronico del empleado es obligatorio")
+    @Email
     @JsonProperty("correo_empleado")
     private String employeeEmail;
 }
