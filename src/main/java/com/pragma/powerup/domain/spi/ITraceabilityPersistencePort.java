@@ -2,10 +2,9 @@ package com.pragma.powerup.domain.spi;
 
 import com.pragma.powerup.domain.model.Traceability;
 
-import java.util.Optional;
+import java.util.List;
 
 public interface ITraceabilityPersistencePort {
-    Optional<Traceability> findById(Long id);
-    Optional<Traceability> findByOrderId(Long orderId);
     void save(Traceability traceability);
+    List<Traceability> getTraceability(Long orderId);
 }
