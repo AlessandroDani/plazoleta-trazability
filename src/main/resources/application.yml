@@ -1,0 +1,20 @@
+server:
+  port: 8083
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+jwt:
+  secret: dev-secret
+
+twilio:
+  account-sid: "${TWILIO_ACCOUNT_SID}"
+  auth-token: "${TWILIO_AUTH_TOKEN}"
+  from-number: "${TWILIO_MESSAGING_SERVICE_SID}"
+
+
+appTitle: "Microservicio de Mensajeria, Arquitectura Hexagonal"
+appDescription: "API dedicada a la gestión de notificaciones externas (SMS, Email) a través de gateways como Twilio. Parte de la solución Power-up"
+appVersion: "1.0.0"
