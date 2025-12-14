@@ -1,7 +1,5 @@
 package com.pragma.powerup.domain.usecase;
 
-import com.pragma.powerup.domain.model.SmsMessage;
-import com.pragma.powerup.domain.spi.ISmsGatewayPort;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
