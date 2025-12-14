@@ -1,20 +1,22 @@
 server:
-  port: 8083
+  port: 8084
 
 spring:
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
       - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: TRAZABILIDAD
+
 jwt:
   secret: dev-secret
 
-twilio:
-  account-sid: "${TWILIO_ACCOUNT_SID}"
-  auth-token: "${TWILIO_AUTH_TOKEN}"
-  from-number: "${TWILIO_MESSAGING_SERVICE_SID}"
-
-
-appTitle: "Microservicio de Mensajeria, Arquitectura Hexagonal"
-appDescription: "API dedicada a la gestión de notificaciones externas (SMS, Email) a través de gateways como Twilio. Parte de la solución Power-up"
+appTitle: "Microservicio de Trazabilidad, Arquitectura Hexagonal"
+appDescription: "API dedicado al registro y consulta de la trazabilidad de los pedidos (Order Tracing). 
+Su funcion principal es actuar como un registro inmutable (log) de eventos, capturando todas las 
+transiciones de estado (ej. PENDIENTE -> EN_PREPARACION) de cada orden. Parte de la solucion Power-up"
 appVersion: "1.0.0"
