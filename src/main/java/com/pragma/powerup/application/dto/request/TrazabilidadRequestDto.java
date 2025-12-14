@@ -6,18 +6,19 @@ import lombok.Getter;
 import lombok.Setter;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 @Getter
 @Setter
 public class TrazabilidadRequestDto {
     @Schema(description = "Id del pedido", example = "24")
-    @NotBlank(message = "El id es obligatorio")
+    @NotNull(message = "El id es obligatorio")
     @JsonProperty("id_pedido")
     private Long orderId;
 
     @Schema(description = "Id del cliente", example = "44")
-    @NotBlank(message = "El id del clietnte es obligatorio")
+    @NotNull(message = "El id del cliente es obligatorio")
     @JsonProperty("id_cliente")
     private Long clientId;
 
@@ -27,7 +28,7 @@ public class TrazabilidadRequestDto {
     private String clientEmail;
 
     @Schema(description = "Fecha del pedido", example = "2025-12-12 16:46:53.400378")
-    @NotBlank(message = "El numero de telefono es obligatorio")
+    @NotNull(message = "La fecha es obligatorio")
     @JsonProperty("fecha")
     private LocalDateTime date;
 
@@ -42,7 +43,7 @@ public class TrazabilidadRequestDto {
     private String newStatus;
 
     @Schema(description = "Id del empleado", example = "1")
-    @NotBlank(message = "El id del empleado es obligatorio")
+    @NotNull(message = "El id del empleado es obligatorio")
     @JsonProperty("id_empleado")
     private Long employeeId;
 
