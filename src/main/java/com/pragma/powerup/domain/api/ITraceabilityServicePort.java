@@ -2,6 +2,9 @@ package com.pragma.powerup.domain.api;
 
 import com.pragma.powerup.domain.model.Traceability;
 
+import java.util.List;
+
 public interface ITraceabilityServicePort {
     void save(Traceability traceability);
+    List<Traceability> getTraceability(Long orderId);
 }

@@ -24,7 +24,7 @@ public class TraceabilityRestController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<List<TraceabilityResponseDto>>  getTraceability(@PathVariable Long id) {
-        return traceabilityHandler.getTraceability(id);
+    public ResponseEntity<List<TraceabilityResponseDto>> getTraceability(@PathVariable Long id) {
+        return  ResponseEntity.ok(traceabilityHandler.getTraceability(id));
     }
 }

@@ -7,7 +7,7 @@ import com.pragma.powerup.infrastructure.out.mongodb.repository.ITraceabilityRep
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -22,14 +22,8 @@ public class TraceabilityMongodbAdapter implements ITraceabilityPersistencePort 
     }
 
     @Override
-    public Optional<Traceability> findById(Long id) {
-//        return trazabilidadRepository.findById(id);
-        return null;
-    }
-
-    @Override
-    public Optional<Traceability> findByOrderId(Long orderId) {
-        return traceabilityRepository.findByOrderId(orderId);
+    public List<Traceability> getTraceability(Long orderId) {
+        return traceabilityEntityMapper.toTraceabilityList(traceabilityRepository.findByOrderId(orderId));
     }
 
 }
