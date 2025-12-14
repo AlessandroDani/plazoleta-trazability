@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-public class TrazabilidadRequestDto {
+public class TraceabilityRequestDto {
     @Schema(description = "Id del pedido", example = "24")
     @NotNull(message = "El id es obligatorio")
     @JsonProperty("id_pedido")

@@ -1,4 +1,4 @@
 package com.pragma.powerup.application.dto.response;
 
-public class TrazabilidadResponseDto {
+public class TraceabilityResponseDto {
 }

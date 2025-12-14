@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Document(collection = "TRAZABLIDAD")
 @Data
-public class TrazabilidadEntity {
+public class TraceabilityEntity {
 
     @Id
     private String id;

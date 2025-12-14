@@ -1,4 +1,4 @@
 package com.pragma.powerup.application.mapper;
 
-public interface ITrazabilidadResponseMapper {
+public interface ITraceabilityResponseMapper {
 }

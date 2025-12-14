@@ -1,8 +1,8 @@
 package com.pragma.powerup.infrastructure.configuration;
 
-import com.pragma.powerup.domain.api.ITrazabilidadServicePort;
-import com.pragma.powerup.domain.spi.ITrazabilidadPersistencePort;
-import com.pragma.powerup.domain.usecase.TrazabilidadUseCase;
+import com.pragma.powerup.domain.api.ITraceabilityServicePort;
+import com.pragma.powerup.domain.spi.ITraceabilityPersistencePort;
+import com.pragma.powerup.domain.usecase.TraceabilityUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
 public class BeanConfiguration {
 
     @Bean
-    public ITrazabilidadServicePort trazabilidadServicePort(ITrazabilidadPersistencePort trazabilidadPersistencePort) {
-        return new TrazabilidadUseCase(trazabilidadPersistencePort);
+    public ITraceabilityServicePort trazabilidadServicePort(ITraceabilityPersistencePort traceabilityPersistencePort) {
+        return new TraceabilityUseCase(traceabilityPersistencePort);
     }
 }
