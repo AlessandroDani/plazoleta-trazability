@@ -3,7 +3,7 @@ package com.pragma.powerup.domain.model;
 import java.time.LocalDateTime;
 
 public class Traceability {
-    private Long id;
+    private String id;
     private Long orderId;
     private Long clientId;
     private String clientEmail;
@@ -13,7 +13,7 @@ public class Traceability {
     private Long employeeId;
     private String employeeEmail;
 
-    public Traceability(Long id, Long orderId, Long clientId, String clientEmail, LocalDateTime date, String lastStatus, String newStatus, Long employeeId, String employeeEmail) {
+    public Traceability(String id, Long orderId, Long clientId, String clientEmail, LocalDateTime date, String lastStatus, String newStatus, Long employeeId, String employeeEmail) {
         this.id = id;
         this.orderId = orderId;
         this.clientId = clientId;
@@ -25,11 +25,11 @@ public class Traceability {
         this.employeeEmail = employeeEmail;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
