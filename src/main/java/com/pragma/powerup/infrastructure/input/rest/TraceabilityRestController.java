@@ -20,7 +20,7 @@ public class TraceabilityRestController {
     private final ITraceabilityHandler traceabilityHandler;
 
     @PostMapping
-    public ResponseEntity<Void>  save(@Valid @RequestBody TraceabilityRequestDto traceabilityRequestDto) {
+    public ResponseEntity<Void> save(@Valid @RequestBody TraceabilityRequestDto traceabilityRequestDto) {
         traceabilityHandler.save(traceabilityRequestDto);
         return ResponseEntity.ok().build();
     }
@@ -30,12 +30,12 @@ public class TraceabilityRestController {
         return  ResponseEntity.ok(traceabilityHandler.getTraceability(id));
     }
 
-    @GetMapping("/efficiency/orders")
+    @GetMapping("/eficiencia/pedidos")
     public ResponseEntity<List<OrderEfficiencyResponseDto>> getOrdersEfficiency() {
         return ResponseEntity.ok(traceabilityHandler.getOrdersEfficiency());
     }
 
-    @GetMapping("/efficiency/ranking")
+    @GetMapping("/empleados/ranking")
     public ResponseEntity<List<EmployeePerformanceResponseDto>> getEmployeesRanking() {
         return ResponseEntity.ok(traceabilityHandler.getEmployeesRanking());
     }
