@@ -2,11 +2,14 @@ package com.pragma.powerup.domain.model;
 
 public class OrderEfficiency {
     private Long orderId;
-    private Long durationInMinutes;
+    private Double durationInMinutes;
 
-    public OrderEfficiency(Long orderId, Long durationInMinutes) {
+    public OrderEfficiency(Long orderId, Double durationInMinutes) {
         this.orderId = orderId;
         this.durationInMinutes = durationInMinutes;
+    }
+
+    public OrderEfficiency() {
     }
 
     public Long getOrderId() {
@@ -17,11 +20,11 @@ public class OrderEfficiency {
         this.orderId = orderId;
     }
 
-    public Long getDurationInMinutes() {
+    public Double getDurationInMinutes() {
         return durationInMinutes;
     }
 
-    public void setDurationInMinutes(Long durationInMinutes) {
+    public void setDurationInMinutes(Double durationInMinutes) {
         this.durationInMinutes = durationInMinutes;
     }
 }

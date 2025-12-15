@@ -9,6 +9,9 @@ public class EmployeePerformance {
         this.averageDurationInMinutes = averageDurationInMinutes;
     }
 
+    public EmployeePerformance() {
+    }
+
     public Long getEmployeeId() {
         return employeeId;
     }
