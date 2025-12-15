@@ -1,11 +1,11 @@
 package com.pragma.powerup.infrastructure.out.mongodb.repository;
 
-import com.pragma.powerup.application.dto.response.EmployeePerformanceResponseDto;
-import com.pragma.powerup.application.dto.response.OrderEfficiencyResponseDto;
+import com.pragma.powerup.domain.model.EmployeePerformance;
+import com.pragma.powerup.domain.model.OrderEfficiency;
 
 import java.util.List;
 
 public interface ITraceabilityCustomRepository {
-    List<OrderEfficiencyResponseDto> getOrdersEfficiency();
-    List<EmployeePerformanceResponseDto> getEmployeesRanking();
+    List<OrderEfficiency> getOrdersEfficiency();
+    List<EmployeePerformance> getEmployeesRanking();
 }

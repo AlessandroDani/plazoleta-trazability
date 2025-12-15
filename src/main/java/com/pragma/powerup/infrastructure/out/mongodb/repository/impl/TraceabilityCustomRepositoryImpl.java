@@ -1,7 +1,7 @@
 package com.pragma.powerup.infrastructure.out.mongodb.repository.impl;
 
-import com.pragma.powerup.application.dto.response.EmployeePerformanceResponseDto;
-import com.pragma.powerup.application.dto.response.OrderEfficiencyResponseDto;
+import com.pragma.powerup.domain.model.EmployeePerformance;
+import com.pragma.powerup.domain.model.OrderEfficiency;
 import com.pragma.powerup.infrastructure.out.mongodb.repository.ITraceabilityCustomRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Sort;
@@ -21,19 +21,19 @@ public class TraceabilityCustomRepositoryImpl implements ITraceabilityCustomRepo
     private static final String DATE = "date";
 
     @Override
-    public List<OrderEfficiencyResponseDto> getOrdersEfficiency() {
+    public List<OrderEfficiency> getOrdersEfficiency() {
         Aggregation aggregation = Aggregation.newAggregation(
                 Aggregation.group(ORDER_ID)
                         .min(DATE).as("startTime")
                         .max(DATE).as("endTime"),
                 Aggregation.project(ORDER_ID)
                         .andExpression("(endTime - startTime) / 60000").as("durationInMinutes"));
-        return mongoTemplate.aggregate(aggregation, "traceability_logs", OrderEfficiencyResponseDto.class)
+        return mongoTemplate.aggregate(aggregation, "traceability_logs", OrderEfficiency.class)
                 .getMappedResults();
     }
 
     @Override
-    public List<EmployeePerformanceResponseDto> getEmployeesRanking() {
+    public List<EmployeePerformance> getEmployeesRanking() {
         Aggregation aggregation = Aggregation.newAggregation(
                 Aggregation.group(ORDER_ID)
                         .first(EMPLOYEE_ID).as(EMPLOYEE_ID)
@@ -44,7 +44,7 @@ public class TraceabilityCustomRepositoryImpl implements ITraceabilityCustomRepo
                 Aggregation.group(EMPLOYEE_ID)
                         .avg("duration").as("averageDurationInMinutes"),
                 Aggregation.sort(Sort.Direction.ASC, "averageDurationInMinutes"));
-        return mongoTemplate.aggregate(aggregation, "traceability_logs", EmployeePerformanceResponseDto.class)
+        return mongoTemplate.aggregate(aggregation, "traceability_logs", EmployeePerformance.class)
                 .getMappedResults();
     }
 }

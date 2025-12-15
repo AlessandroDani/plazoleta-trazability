@@ -1,8 +1,11 @@
 package com.pragma.powerup.infrastructure.out.mongodb.adapter;
 
+import com.pragma.powerup.domain.model.EmployeePerformance;
+import com.pragma.powerup.domain.model.OrderEfficiency;
 import com.pragma.powerup.domain.model.Traceability;
 import com.pragma.powerup.domain.spi.ITraceabilityPersistencePort;
 import com.pragma.powerup.infrastructure.out.mongodb.mapper.ITraceabilityEntityMapper;
+import com.pragma.powerup.infrastructure.out.mongodb.repository.ITraceabilityCustomRepository;
 import com.pragma.powerup.infrastructure.out.mongodb.repository.ITraceabilityRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,6 +17,7 @@ import java.util.List;
 public class TraceabilityMongodbAdapter implements ITraceabilityPersistencePort {
 
     private final ITraceabilityRepository traceabilityRepository;
+    private final ITraceabilityCustomRepository  traceabilityCustomRepository;
     private final ITraceabilityEntityMapper traceabilityEntityMapper;
 
     @Override
@@ -24,6 +28,16 @@ public class TraceabilityMongodbAdapter implements ITraceabilityPersistencePort 
     @Override
     public List<Traceability> getTraceability(Long orderId) {
         return traceabilityEntityMapper.toTraceabilityList(traceabilityRepository.findByOrderId(orderId));
+    }
+
+    @Override
+    public List<EmployeePerformance> getEmployeesRanking() {
+        return traceabilityCustomRepository.getEmployeesRanking();
+    }
+
+    @Override
+    public List<OrderEfficiency> getOrdersEfficiency() {
+        return traceabilityCustomRepository.getOrdersEfficiency();
     }
 
 }
