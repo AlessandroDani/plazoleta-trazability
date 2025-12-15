@@ -5,6 +5,7 @@ import com.pragma.powerup.domain.spi.ITraceabilityPersistencePort;
 import com.pragma.powerup.domain.usecase.TraceabilityUseCase;
 import com.pragma.powerup.infrastructure.out.mongodb.adapter.TraceabilityMongodbAdapter;
 import com.pragma.powerup.infrastructure.out.mongodb.mapper.ITraceabilityEntityMapper;
+import com.pragma.powerup.infrastructure.out.mongodb.repository.ITraceabilityCustomRepository;
 import com.pragma.powerup.infrastructure.out.mongodb.repository.ITraceabilityRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -14,6 +15,7 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class BeanConfiguration {
     private final ITraceabilityRepository traceabilityRepository;
+    private final ITraceabilityCustomRepository  traceabilityCustomRepository;
     private final ITraceabilityEntityMapper traceabilityEntityMapper;
 
     @Bean
@@ -23,6 +25,6 @@ public class BeanConfiguration {
 
     @Bean
     public ITraceabilityPersistencePort traceabilityPersistencePort() {
-        return new TraceabilityMongodbAdapter(traceabilityRepository, traceabilityEntityMapper);
+        return new TraceabilityMongodbAdapter(traceabilityRepository, traceabilityCustomRepository, traceabilityEntityMapper);
     }
 }
