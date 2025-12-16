@@ -14,6 +14,9 @@ public class TraceabilityEntity {
     @Id
     private String id;
 
+    @Field("id_restaurante")
+    private Long restaurantId;
+
     @Field("id_pedido")
     private Long orderId;
 

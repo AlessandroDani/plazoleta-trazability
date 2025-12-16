@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 
 public class Traceability {
     private String id;
+    private Long restaurantId;
     private Long orderId;
     private Long clientId;
     private String clientEmail;
@@ -13,8 +14,9 @@ public class Traceability {
     private Long employeeId;
     private String employeeEmail;
 
-    public Traceability(String id, Long orderId, Long clientId, String clientEmail, LocalDateTime date, String lastStatus, String newStatus, Long employeeId, String employeeEmail) {
+    public Traceability(String id, Long restaurantId, Long orderId, Long clientId, String clientEmail, LocalDateTime date, String lastStatus, String newStatus, Long employeeId, String employeeEmail) {
         this.id = id;
+        this.restaurantId = restaurantId;
         this.orderId = orderId;
         this.clientId = clientId;
         this.clientEmail = clientEmail;
@@ -32,6 +34,10 @@ public class Traceability {
     public void setId(String id) {
         this.id = id;
     }
+
+    public Long getRestaurantId() {return restaurantId;}
+
+    public void setRestaurantId(Long restaurantId) { this.restaurantId = restaurantId;}
 
     public Long getOrderId() {
         return orderId;
