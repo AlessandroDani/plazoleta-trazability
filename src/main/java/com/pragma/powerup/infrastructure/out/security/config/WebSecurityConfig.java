@@ -33,6 +33,8 @@ public class WebSecurityConfig {
                 .authorizeRequests()
                 .antMatchers(HttpMethod.POST, "/api/trazabilidad").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/trazabilidad/{id}").permitAll()
+                .antMatchers(HttpMethod.GET, "/api/trazabilidad/empleados/ranking/{restaurantId}").permitAll()
+                .antMatchers(HttpMethod.GET, "/api/trazabilidad/eficiencia/pedidos/{restaurantId}").permitAll()
                 .antMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .anyRequest()
                 .authenticated()

@@ -7,12 +7,15 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.LocalDateTime;
 
-@Document(collection = "TRAZABLIDAD")
+@Document(collection = "trazabilidad")
 @Data
 public class TraceabilityEntity {
 
     @Id
     private String id;
+
+    @Field("id_restaurante")
+    private Long restaurantId;
 
     @Field("id_pedido")
     private Long orderId;
