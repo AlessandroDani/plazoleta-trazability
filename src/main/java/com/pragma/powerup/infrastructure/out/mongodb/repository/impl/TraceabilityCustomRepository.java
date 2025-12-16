@@ -8,6 +8,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.Fields;
+import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,8 +25,9 @@ public class TraceabilityCustomRepository  implements ITraceabilityCustomReposit
     private static final String AVERAGE_DURATION_MINUTES = "averageDurationInMinutes";
 
     @Override
-    public List<OrderEfficiency> getOrdersEfficiency() {
+    public List<OrderEfficiency> getOrdersEfficiency(Long restaurantId) {
         Aggregation aggregation = Aggregation.newAggregation(
+                Aggregation.match(Criteria.where("id_restaurante").is(restaurantId)),
                 Aggregation.group(ORDER_ID)
                         .min(DATE).as("startTime")
                         .max(DATE).as("endTime"),
@@ -37,10 +39,14 @@ public class TraceabilityCustomRepository  implements ITraceabilityCustomReposit
     }
 
     @Override
-    public List<EmployeePerformance> getEmployeesRanking() {
+    public List<EmployeePerformance> getEmployeesRanking(Long restaurantId) {
         Aggregation aggregation = Aggregation.newAggregation(
+                Aggregation.match(Criteria.where("id_restaurante").is(restaurantId)),
+
+                Aggregation.sort(Sort.Direction.ASC, DATE),
+
                 Aggregation.group(ORDER_ID)
-                        .first(EMPLOYEE_ID).as(EMPLOYEE_ID)
+                        .last(EMPLOYEE_ID).as(EMPLOYEE_ID)
                         .min(DATE).as("startTime")
                         .max(DATE).as("endTime"),
 
