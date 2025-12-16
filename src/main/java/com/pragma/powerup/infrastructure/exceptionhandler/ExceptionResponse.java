@@ -4,7 +4,8 @@ import lombok.Getter;
 
 @Getter
 public enum ExceptionResponse {
-    NOTIFICATION_NO_SEND("El mensaje no pudo ser enviado");
+
+    TRACEABILITY_NOT_FOUND("No se encontró ninguna traza para el pedido con ese ID");
 
     private final String message;
 
