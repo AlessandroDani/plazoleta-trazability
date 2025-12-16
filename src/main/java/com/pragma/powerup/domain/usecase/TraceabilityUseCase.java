@@ -1,6 +1,7 @@
 package com.pragma.powerup.domain.usecase;
 
 import com.pragma.powerup.domain.api.ITraceabilityServicePort;
+import com.pragma.powerup.domain.exception.TraceabilityNotFoundException;
 import com.pragma.powerup.domain.model.EmployeePerformance;
 import com.pragma.powerup.domain.model.OrderEfficiency;
 import com.pragma.powerup.domain.model.Traceability;
@@ -22,7 +23,9 @@ public class TraceabilityUseCase implements ITraceabilityServicePort {
 
     @Override
     public List<Traceability> getTraceability(Long orderId) {
-        return traceabilityPersistencePort.getTraceability(orderId);
+        List<Traceability> traceability = traceabilityPersistencePort.getTraceability(orderId);
+        if (traceability.isEmpty()) throw new TraceabilityNotFoundException();
+        return traceability;
     }
 
     @Override
