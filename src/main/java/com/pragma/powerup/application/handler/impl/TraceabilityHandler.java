@@ -35,14 +35,14 @@ public class TraceabilityHandler implements ITraceabilityHandler {
     }
 
     @Override
-    public List<OrderEfficiencyResponseDto> getOrdersEfficiency() {
-        List<OrderEfficiency> traceability = traceabilityServicePort.getOrdersEfficiency();
+    public List<OrderEfficiencyResponseDto> getOrdersEfficiency(Long restaurantId) {
+        List<OrderEfficiency> traceability = traceabilityServicePort.getOrdersEfficiency(restaurantId);
         return traceabilityResponseMapper.toOrderResponseList(traceability);
     }
 
     @Override
-    public List<EmployeePerformanceResponseDto> getEmployeesRanking() {
-        List<EmployeePerformance> traceability = traceabilityServicePort.getEmployeesRanking();
+    public List<EmployeePerformanceResponseDto> getEmployeesRanking(Long restaurantId) {
+        List<EmployeePerformance> traceability = traceabilityServicePort.getEmployeesRanking(restaurantId);
         return traceabilityResponseMapper.toEmployeeResponseList(traceability);
     }
 }

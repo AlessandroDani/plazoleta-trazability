@@ -10,6 +10,6 @@ import java.util.List;
 public interface ITraceabilityHandler {
     void save(TraceabilityRequestDto traceabilityRequestDto);
     List<TraceabilityResponseDto> getTraceability(Long id);
-    List<OrderEfficiencyResponseDto> getOrdersEfficiency();
-    List<EmployeePerformanceResponseDto> getEmployeesRanking();
+    List<OrderEfficiencyResponseDto> getOrdersEfficiency(Long restaurantId);
+    List<EmployeePerformanceResponseDto> getEmployeesRanking(Long restaurantId);
 }

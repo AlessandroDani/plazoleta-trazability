@@ -31,13 +31,13 @@ public class TraceabilityMongodbAdapter implements ITraceabilityPersistencePort 
     }
 
     @Override
-    public List<EmployeePerformance> getEmployeesRanking() {
-        return traceabilityCustomRepository.getEmployeesRanking();
+    public List<EmployeePerformance> getEmployeesRanking(Long restaurantId) {
+        return traceabilityCustomRepository.getEmployeesRanking(restaurantId);
     }
 
     @Override
-    public List<OrderEfficiency> getOrdersEfficiency() {
-        return traceabilityCustomRepository.getOrdersEfficiency();
+    public List<OrderEfficiency> getOrdersEfficiency(Long restaurantId) {
+        return traceabilityCustomRepository.getOrdersEfficiency(restaurantId);
     }
 
 }

@@ -30,13 +30,13 @@ public class TraceabilityRestController {
         return  ResponseEntity.ok(traceabilityHandler.getTraceability(id));
     }
 
-    @GetMapping("/eficiencia/pedidos")
-    public ResponseEntity<List<OrderEfficiencyResponseDto>> getOrdersEfficiency() {
-        return ResponseEntity.ok(traceabilityHandler.getOrdersEfficiency());
+    @GetMapping("/eficiencia/pedidos/{restaurantId}")
+    public ResponseEntity<List<OrderEfficiencyResponseDto>> getOrdersEfficiency(@PathVariable Long restaurantId) {
+        return ResponseEntity.ok(traceabilityHandler.getOrdersEfficiency(restaurantId));
     }
 
-    @GetMapping("/empleados/ranking")
-    public ResponseEntity<List<EmployeePerformanceResponseDto>> getEmployeesRanking() {
-        return ResponseEntity.ok(traceabilityHandler.getEmployeesRanking());
+    @GetMapping("/empleados/ranking/{restaurantId}")
+    public ResponseEntity<List<EmployeePerformanceResponseDto>> getEmployeesRanking(@PathVariable Long restaurantId) {
+        return ResponseEntity.ok(traceabilityHandler.getEmployeesRanking(restaurantId));
     }
 }

@@ -6,6 +6,6 @@ import com.pragma.powerup.domain.model.OrderEfficiency;
 import java.util.List;
 
 public interface ITraceabilityCustomRepository {
-    List<OrderEfficiency> getOrdersEfficiency();
-    List<EmployeePerformance> getEmployeesRanking();
+    List<OrderEfficiency> getOrdersEfficiency(Long restaurantId);
+    List<EmployeePerformance> getEmployeesRanking(Long restaurantId);
 }

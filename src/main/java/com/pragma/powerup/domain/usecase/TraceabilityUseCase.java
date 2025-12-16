@@ -26,12 +26,12 @@ public class TraceabilityUseCase implements ITraceabilityServicePort {
     }
 
     @Override
-    public List<EmployeePerformance> getEmployeesRanking() {
-        return traceabilityPersistencePort.getEmployeesRanking();
+    public List<EmployeePerformance> getEmployeesRanking(Long restaurantId) {
+        return traceabilityPersistencePort.getEmployeesRanking(restaurantId);
     }
 
     @Override
-    public List<OrderEfficiency> getOrdersEfficiency() {
-        return traceabilityPersistencePort.getOrdersEfficiency();
+    public List<OrderEfficiency> getOrdersEfficiency(Long restaurantId) {
+        return traceabilityPersistencePort.getOrdersEfficiency(restaurantId);
     }
 }

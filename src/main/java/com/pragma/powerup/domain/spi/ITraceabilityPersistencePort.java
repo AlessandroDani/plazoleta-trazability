@@ -10,6 +10,6 @@ public interface ITraceabilityPersistencePort {
     void save(Traceability traceability);
     List<Traceability> getTraceability(Long orderId);
 
-    List<EmployeePerformance> getEmployeesRanking();
-    List<OrderEfficiency> getOrdersEfficiency();
+    List<EmployeePerformance> getEmployeesRanking(Long restaurantId);
+    List<OrderEfficiency> getOrdersEfficiency(Long restaurantId);
 }
