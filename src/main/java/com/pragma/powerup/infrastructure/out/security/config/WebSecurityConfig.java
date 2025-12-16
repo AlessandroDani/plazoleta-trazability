@@ -17,9 +17,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @RequiredArgsConstructor
 public class WebSecurityConfig {
 
-    private static final String CLIENT = "CLIENTE";
     private final JwtFilter jwtFilter;
     private final CustomAccessDeniedHandler customAccessDeniedHandler;
+    private static final String CLIENT = "CLIENTE";
+    private static final String OWNER = "PROPIETARIO";
+    private static final String EMPLOYEE = "EMPLEADO";
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -31,10 +33,10 @@ public class WebSecurityConfig {
                 .accessDeniedHandler(customAccessDeniedHandler)
                 .and()
                 .authorizeRequests()
-                .antMatchers(HttpMethod.POST, "/api/trazabilidad").permitAll()
-                .antMatchers(HttpMethod.GET, "/api/trazabilidad/{id}").permitAll()
-                .antMatchers(HttpMethod.GET, "/api/trazabilidad/empleados/ranking/{restaurantId}").permitAll()
-                .antMatchers(HttpMethod.GET, "/api/trazabilidad/eficiencia/pedidos/{restaurantId}").permitAll()
+                .antMatchers(HttpMethod.POST, "/api/trazabilidad").hasAnyRole(CLIENT, EMPLOYEE)
+                .antMatchers(HttpMethod.GET, "/api/trazabilidad/{id}").hasRole(CLIENT)
+                .antMatchers(HttpMethod.GET, "/api/trazabilidad/empleados/ranking/{restaurantId}").hasRole(OWNER)
+                .antMatchers(HttpMethod.GET, "/api/trazabilidad/eficiencia/pedidos/{restaurantId}").hasRole(OWNER)
                 .antMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .anyRequest()
                 .authenticated()
