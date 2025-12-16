@@ -18,6 +18,11 @@ public class TraceabilityRequestDto {
     @JsonProperty("id_pedido")
     private Long orderId;
 
+    @Schema(description = "Id del restaurante del pedido", example = "24")
+    @NotNull(message = "El restaurant id es obligatorio")
+    @JsonProperty("id_restaurante")
+    private Long restaurantId;
+
     @Schema(description = "Id del cliente", example = "44")
     @NotNull(message = "El id del cliente es obligatorio")
     @JsonProperty("id_cliente")
@@ -45,12 +50,10 @@ public class TraceabilityRequestDto {
     private String newStatus;
 
     @Schema(description = "Id del empleado", example = "1")
-    @NotNull(message = "El id del empleado es obligatorio")
     @JsonProperty("id_empleado")
     private Long employeeId;
 
     @Schema(description = "Correo electronico del empleado", example = "empleado@gmail.com")
-    @NotBlank(message = "El correo electronico del empleado es obligatorio")
     @Email
     @JsonProperty("correo_empleado")
     private String employeeEmail;
