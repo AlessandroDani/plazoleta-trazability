@@ -3,103 +3,140 @@ package com.pragma.powerup.domain.model;
 import java.time.LocalDateTime;
 
 public class Traceability {
-    private String id;
-    private Long restaurantId;
-    private Long orderId;
-    private Long clientId;
-    private String clientEmail;
-    private LocalDateTime date;
-    private String lastStatus;
-    private String newStatus;
-    private Long employeeId;
-    private String employeeEmail;
+    private final String id;
+    private final Long restaurantId;
+    private final Long orderId;
+    private final Long clientId;
+    private final String clientEmail;
+    private final LocalDateTime date;
+    private final String lastStatus;
+    private final String newStatus;
+    private final Long employeeId;
+    private final String employeeEmail;
 
-    public Traceability(String id, Long restaurantId, Long orderId, Long clientId, String clientEmail, LocalDateTime date, String lastStatus, String newStatus, Long employeeId, String employeeEmail) {
-        this.id = id;
-        this.restaurantId = restaurantId;
-        this.orderId = orderId;
-        this.clientId = clientId;
-        this.clientEmail = clientEmail;
-        this.date = date;
-        this.lastStatus = lastStatus;
-        this.newStatus = newStatus;
-        this.employeeId = employeeId;
-        this.employeeEmail = employeeEmail;
+    private Traceability(Builder builder) {
+        this.id = builder.id;
+        this.restaurantId = builder.restaurantId;
+        this.orderId = builder.orderId;
+        this.clientId = builder.clientId;
+        this.clientEmail = builder.clientEmail;
+        this.date = builder.date;
+        this.lastStatus = builder.lastStatus;
+        this.newStatus = builder.newStatus;
+        this.employeeId = builder.employeeId;
+        this.employeeEmail = builder.employeeEmail;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private String id;
+        private Long restaurantId;
+        private Long orderId;
+        private Long clientId;
+        private String clientEmail;
+        private LocalDateTime date;
+        private String lastStatus;
+        private String newStatus;
+        private Long employeeId;
+        private String employeeEmail;
+
+        private Builder() {
+        }
+
+        public Builder id(String id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder restaurantId(Long restaurantId) {
+            this.restaurantId = restaurantId;
+            return this;
+        }
+
+        public Builder orderId(Long orderId) {
+            this.orderId = orderId;
+            return this;
+        }
+
+        public Builder clientId(Long clientId) {
+            this.clientId = clientId;
+            return this;
+        }
+
+        public Builder clientEmail(String clientEmail) {
+            this.clientEmail = clientEmail;
+            return this;
+        }
+
+        public Builder date(LocalDateTime date) {
+            this.date = date;
+            return this;
+        }
+
+        public Builder lastStatus(String lastStatus) {
+            this.lastStatus = lastStatus;
+            return this;
+        }
+
+        public Builder newStatus(String newStatus) {
+            this.newStatus = newStatus;
+            return this;
+        }
+
+        public Builder employeeId(Long employeeId) {
+            this.employeeId = employeeId;
+            return this;
+        }
+
+        public Builder employeeEmail(String employeeEmail) {
+            this.employeeEmail = employeeEmail;
+            return this;
+        }
+
+        public Traceability build() {
+            return new Traceability(this);
+        }
+    }
+
 
     public String getId() {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public Long getRestaurantId() {return restaurantId;}
-
-    public void setRestaurantId(Long restaurantId) { this.restaurantId = restaurantId;}
+    public Long getRestaurantId(){return  restaurantId;}
 
     public Long getOrderId() {
         return orderId;
-    }
-
-    public void setOrderId(Long orderId) {
-        this.orderId = orderId;
     }
 
     public Long getClientId() {
         return clientId;
     }
 
-    public void setClientId(Long clientId) {
-        this.clientId = clientId;
-    }
-
     public String getClientEmail() {
         return clientEmail;
-    }
-
-    public void setClientEmail(String clientEmail) {
-        this.clientEmail = clientEmail;
     }
 
     public LocalDateTime getDate() {
         return date;
     }
 
-    public void setDate(LocalDateTime date) {
-        this.date = date;
-    }
-
     public String getLastStatus() {
         return lastStatus;
-    }
-
-    public void setLastStatus(String lastStatus) {
-        this.lastStatus = lastStatus;
     }
 
     public String getNewStatus() {
         return newStatus;
     }
 
-    public void setNewStatus(String newStatus) {
-        this.newStatus = newStatus;
-    }
-
     public Long getEmployeeId() {
         return employeeId;
     }
 
-    public void setEmployeeId(Long employeeId) {
-        this.employeeId = employeeId;
-    }
-
     public String getEmployeeEmail() {
         return employeeEmail;
-    }
-
-    public void setEmployeeEmail(String employeeEmail) {
-        this.employeeEmail = employeeEmail;
     }
 }
