@@ -1,5 +1,6 @@
 package com.pragma.powerup.infrastructure.out.security.config;
 
+import com.pragma.powerup.domain.model.RoleEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,9 +20,9 @@ public class WebSecurityConfig {
 
     private final JwtFilter jwtFilter;
     private final CustomAccessDeniedHandler customAccessDeniedHandler;
-    private static final String CLIENT = "CLIENTE";
-    private static final String OWNER = "PROPIETARIO";
-    private static final String EMPLOYEE = "EMPLEADO";
+    private static final String CLIENT = RoleEnum.CLIENT.getDbName();
+    private static final String OWNER = RoleEnum.OWNER.getDbName();
+    private static final String EMPLOYEE = RoleEnum.EMPLOYEE.getDbName();
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
