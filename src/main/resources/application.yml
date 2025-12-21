@@ -8,12 +8,10 @@ spring:
       - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
   data:
     mongodb:
-      host: localhost
-      port: 27017
-      database: TRAZABILIDAD
+      uri: ${MONGO_URL:mongodb://localhost:27017/TRAZABILIDAD}
 
 jwt:
-  secret: dev-secret
+  secret: ${JWT_SECRET:dev-secret}
 
 appTitle: "Microservicio de Trazabilidad, Arquitectura Hexagonal"
 appDescription: "API dedicado al registro y consulta de la trazabilidad de los pedidos (Order Tracing). 
