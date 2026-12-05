@@ -27,15 +27,23 @@ Al generar reportes de eficiencia y rankings de empleados, el sistema debe medir
 
 Ajustar la lógica de agregación en la trazabilidad para medir la duración basándose en la **interacción del empleado**:
 
-- **Punto de Inicio (startTime):** Para el ranking de empleados, el tiempo comienza a contar desde que el pedido cambia al estado en el que se le asigna un empleado (ej. 'En preparación').
-- **Punto Final (endTime):** El tiempo termina cuando el pedido llega a un estado final (ej. 'Listo' o 'Entregado').
-- **Cálculo:** Se utiliza la expresión `(max(DATE) - min(DATE)) / 60000` para obtener la duración en minutos, pero solo considerando los eventos donde el pedido ya fue tomado por un operario.
+| Métrica | Inicio | Fin | Se atribuye a | Pedidos que cuentan |
+|---|---|---|---|---|
+| **Ranking de empleados** | Traza con estado nuevo `EN_PREPARACION` (el empleado toma el pedido) | Traza con estado nuevo `ENTREGADO` | Empleado que tomó el pedido (el de la traza `EN_PREPARACION`) | Solo entregados |
+| **Eficiencia por pedido** | Traza con estado nuevo `PENDIENTE` (el cliente crea el pedido) | Traza con estado nuevo `ENTREGADO` | — | Solo entregados |
+
+- **Cálculo:** `(max(fecha) - min(fecha)) / 60000` sobre **solo las dos trazas** de inicio y fin de cada pedido, lo que da la duración en minutos.
+- **Pedidos excluidos:** pendientes, en curso (`EN_PREPARACION` o `LISTO`) y cancelados. Si se incluyeran, aparecerían con 0 minutos o con tiempos parciales y quedarían como "los más eficientes"; en el ranking, los pedidos sin empleado formarían un grupo `null`.
+- **Atribución al empleado que lo tomó:** en Plazoleta cualquier empleado del restaurante puede marcar el pedido como listo o entregado. El pedido queda bajo la responsabilidad de quien lo tomó (el chef), así que el tiempo se le atribuye a él.
+- **Implementación** (`TraceabilityCustomRepository`): `match` por restaurante y por los dos estados → `group` por pedido con `min`/`max` de la fecha y `addToSet` de los estados → `match` de los pedidos que tienen **los dos** estados → cálculo de la duración.
 
 ---
 
 ## 4. Estado
 
 ✅ **Aprobado e Implementado.**
+
+**Revisión 2026-12-04:** la primera implementación no cumplía esta decisión: medía desde la creación del pedido también en el ranking, atribuía el pedido al último empleado e incluía pedidos pendientes, en curso y cancelados (que en el ranking aparecían como un empleado `null`). Se corrigió y se cubrió con `TraceabilityCustomRepositoryTest`, que ejecuta las agregaciones contra MongoDB.
 
 ---
 
@@ -47,6 +55,7 @@ Ajustar la lógica de agregación en la trazabilidad para medir la duración bas
 
 **Negativas:**
 - **Doble Métrica:** Requiere mantener dos formas de ver el tiempo: una para el cliente (desde la creación) y otra para el ranking (desde la toma por el empleado).
+- **Pedidos en curso no se ven:** un pedido que lleva mucho tiempo en preparación no aparece en las métricas hasta que se entrega.
 
 ---
 
