@@ -26,10 +26,10 @@ public class TraceabilityRestController {
 
     @Operation(
             summary = "Consultar historial de trazabilidad por Pedido",
-            description = "Obtiene la lista cronológica de eventos de estado por los que ha pasado un pedido específico.",
+            description = "Obtiene la lista cronológica de eventos de estado por los que ha pasado un pedido específico. Solo el cliente dueño del pedido puede consultarla.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Historial de trazabilidad devuelto exitosamente."),
-                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido para realizar esta accion."),
+                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido o el pedido no es tuyo."),
                     @ApiResponse(responseCode = "404", description = "Id del pedido no encontrado.")
             }
     )
@@ -69,11 +69,11 @@ public class TraceabilityRestController {
 
     @Operation(
             summary = "Registrar evento de trazabilidad",
-            description = "Registra un evento de cambio de estado de un pedido (ej. PENDIENTE -> EN_PREPARACION).",
+            description = "Registra un evento de cambio de estado de un pedido (ej. PENDIENTE -> EN_PREPARACION). El cliente solo registra trazas a su nombre y sin empleado; el empleado, trazas donde él es el empleado.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Evento de trazabilidad registrado exitosamente."),
                     @ApiResponse(responseCode = "400", description = "Solicitud inválida. El DTO de entrada no cumple con las validaciones requeridas."),
-                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido para realizar esta accion.")
+                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido o los datos de la traza no corresponden a tu usuario.")
             }
     )
     @PostMapping
