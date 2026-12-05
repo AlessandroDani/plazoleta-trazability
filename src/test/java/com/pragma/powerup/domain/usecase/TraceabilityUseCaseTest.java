@@ -1,9 +1,13 @@
 package com.pragma.powerup.domain.usecase;
 
+import com.pragma.powerup.domain.exception.ClientIsNotOrderOwnerException;
+import com.pragma.powerup.domain.exception.TraceAuthorMismatchException;
 import com.pragma.powerup.domain.exception.TraceabilityNotFoundException;
 import com.pragma.powerup.domain.model.EmployeePerformance;
 import com.pragma.powerup.domain.model.OrderEfficiency;
+import com.pragma.powerup.domain.model.RoleEnum;
 import com.pragma.powerup.domain.model.Traceability;
+import com.pragma.powerup.domain.spi.ITokenPort;
 import com.pragma.powerup.domain.spi.ITraceabilityPersistencePort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,6 +17,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -27,6 +32,9 @@ class TraceabilityUseCaseTest {
     @Mock
     private ITraceabilityPersistencePort traceabilityPersistencePort;
 
+    @Mock
+    private ITokenPort tokenPort;
+
     @InjectMocks
     private TraceabilityUseCase traceabilityUseCase;
 
@@ -35,6 +43,9 @@ class TraceabilityUseCaseTest {
     private static final Long SAMPLE_RESTAURANT_ID = 10L;
     private static final Long SAMPLE_CLIENT_ID = 100L;
     private static final String SAMPLE_CLIENT_EMAIL = "cliente@mail.com";
+    private static final Long OTHER_CLIENT_ID = 200L;
+    private static final Long SAMPLE_EMPLOYEE_ID = 50L;
+    private static final Long OTHER_EMPLOYEE_ID = 60L;
 
     @BeforeEach
     void setUp() {
@@ -54,14 +65,75 @@ class TraceabilityUseCaseTest {
 
     @Test
     void save_delegatesToPersistencePort() {
+        authenticateAs(SAMPLE_CLIENT_ID, RoleEnum.CLIENT);
+
         traceabilityUseCase.save(sampleTraceability);
+
         verify(traceabilityPersistencePort, times(1)).save(sampleTraceability);
+    }
+
+    @Test
+    void save_ClientRegisteringTraceForAnotherClient_ThrowsTraceAuthorMismatch() {
+        authenticateAs(OTHER_CLIENT_ID, RoleEnum.CLIENT);
+
+        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(sampleTraceability));
+
+        verify(traceabilityPersistencePort, never()).save(any());
+    }
+
+    @Test
+    void save_ClientRegisteringTraceWithEmployeeData_ThrowsTraceAuthorMismatch() {
+        authenticateAs(SAMPLE_CLIENT_ID, RoleEnum.CLIENT);
+        Traceability traceWithEmployee = employeeTrace(SAMPLE_EMPLOYEE_ID);
+
+        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(traceWithEmployee));
+
+        verify(traceabilityPersistencePort, never()).save(any());
+    }
+
+    @Test
+    void save_EmployeeRegisteringOwnStatusChange_SavesTrace() {
+        authenticateAs(SAMPLE_EMPLOYEE_ID, RoleEnum.EMPLOYEE);
+        Traceability employeeTrace = employeeTrace(SAMPLE_EMPLOYEE_ID);
+
+        traceabilityUseCase.save(employeeTrace);
+
+        verify(traceabilityPersistencePort).save(employeeTrace);
+    }
+
+    @Test
+    void save_EmployeeRegisteringTraceAsAnotherEmployee_ThrowsTraceAuthorMismatch() {
+        authenticateAs(SAMPLE_EMPLOYEE_ID, RoleEnum.EMPLOYEE);
+        Traceability traceOfOtherEmployee = employeeTrace(OTHER_EMPLOYEE_ID);
+
+        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(traceOfOtherEmployee));
+
+        verify(traceabilityPersistencePort, never()).save(any());
+    }
+
+    @Test
+    void save_EmployeeRegisteringTraceWithoutEmployee_ThrowsTraceAuthorMismatch() {
+        authenticateAs(SAMPLE_EMPLOYEE_ID, RoleEnum.EMPLOYEE);
+
+        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(sampleTraceability));
+
+        verify(traceabilityPersistencePort, never()).save(any());
+    }
+
+    @Test
+    void save_RoleThatDoesNotRegisterTraces_ThrowsTraceAuthorMismatch() {
+        authenticateAs(SAMPLE_CLIENT_ID, RoleEnum.OWNER);
+
+        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(sampleTraceability));
+
+        verify(traceabilityPersistencePort, never()).save(any());
     }
 
     @Test
     void getTraceability_returnsListOfTraces_whenFound() {
         List<Traceability> expectedList = Collections.singletonList(sampleTraceability);
         when(traceabilityPersistencePort.getTraceability(SAMPLE_ORDER_ID)).thenReturn(expectedList);
+        when(tokenPort.getUserId()).thenReturn(SAMPLE_CLIENT_ID);
 
         List<Traceability> actualList = traceabilityUseCase.getTraceability(SAMPLE_ORDER_ID);
 
@@ -80,6 +152,17 @@ class TraceabilityUseCaseTest {
 
 
         verify(traceabilityPersistencePort, times(1)).getTraceability(SAMPLE_ORDER_ID);
+        verifyNoInteractions(tokenPort);
+    }
+
+    @Test
+    void getTraceability_OrderOfAnotherClient_ThrowsClientIsNotOrderOwner() {
+        List<Traceability> traces = Arrays.asList(sampleTraceability, employeeTrace(SAMPLE_EMPLOYEE_ID));
+        when(traceabilityPersistencePort.getTraceability(SAMPLE_ORDER_ID)).thenReturn(traces);
+        when(tokenPort.getUserId()).thenReturn(OTHER_CLIENT_ID);
+
+        assertThrows(ClientIsNotOrderOwnerException.class, () ->
+                traceabilityUseCase.getTraceability(SAMPLE_ORDER_ID));
     }
 
     @Test
@@ -108,5 +191,24 @@ class TraceabilityUseCaseTest {
         assertEquals(1, actualList.size());
         assertEquals(expectedList, actualList);
         verify(traceabilityPersistencePort, times(1)).getOrdersEfficiency(SAMPLE_RESTAURANT_ID);
+    }
+
+    private void authenticateAs(Long userId, RoleEnum role) {
+        when(tokenPort.getUserId()).thenReturn(userId);
+        when(tokenPort.getUserRole()).thenReturn(role);
+    }
+
+    private Traceability employeeTrace(Long employeeId) {
+        return Traceability.builder()
+                .orderId(SAMPLE_ORDER_ID)
+                .restaurantId(SAMPLE_RESTAURANT_ID)
+                .clientId(SAMPLE_CLIENT_ID)
+                .clientEmail(SAMPLE_CLIENT_EMAIL)
+                .lastStatus("PENDIENTE")
+                .newStatus("EN_PREPARACION")
+                .date(LocalDateTime.now())
+                .employeeId(employeeId)
+                .employeeEmail("empleado@mail.com")
+                .build();
     }
 }

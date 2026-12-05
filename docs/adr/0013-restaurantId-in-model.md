@@ -28,14 +28,14 @@ El microservicio de **Trazabilidad** almacena eventos de todos los restaurantes 
 Implementar un filtrado obligatorio por `id_restaurante` en todas las consultas del `TraceabilityCustomRepository`:
 
 - **Match Inicial:** Cada flujo de agregación (`Aggregation.newAggregation`) debe comenzar con una etapa de `match` utilizando el `restaurantId` proporcionado.
-- **Validación de Acceso:** El puerto de entrada (Controller/UseCase) debe validar que el `OWNER` autenticado tenga autoridad sobre el `restaurantId` solicitado antes de invocar al repositorio.
+- **Validación de Acceso:** Trazabilidad solo exige el rol `OWNER`. La validación de que el propietario autenticado tenga autoridad sobre el `restaurantId` la hace **Plazoleta** (`restaurant.validateOwner`) antes de llamar a Trazabilidad, porque Trazabilidad no conoce qué restaurante pertenece a qué propietario. *(Corregido por la ADR 0016: la versión anterior afirmaba que esta validación se hacía en Trazabilidad.)*
 - **Denegación por Defecto:** Si no se proporciona un ID de restaurante válido o si el usuario no tiene permiso sobre ese ID, la petición debe ser rechazada (403 Forbidden) en lugar de devolver datos globales.
 
 ---
 
 ## 4. Estado
 
-✅ **Aprobado e Implementado.**
+✅ **Aprobado e Implementado.** El punto "Validación de Acceso" fue corregido por la ADR 0016.
 
 ---
 
@@ -47,6 +47,7 @@ Implementar un filtrado obligatorio por `id_restaurante` en todas las consultas 
 
 **Negativas:**
 - **Acoplamiento de ID:** El cliente (Frontend) debe conocer y enviar explícitamente el ID del restaurante para generar cualquier reporte.
+- **Pertenencia validada fuera del servicio:** un propietario que llame directamente a Trazabilidad puede consultar las métricas de cualquier restaurante (ver ADR 0016).
 
 ---
 

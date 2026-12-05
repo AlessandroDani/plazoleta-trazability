@@ -11,7 +11,7 @@ spring:
       uri: ${MONGO_URL:mongodb://localhost:27017/TRAZABILIDAD}
 
 jwt:
-  secret: ${JWT_SECRET:dev-secret}
+  secret: ${JWT_SECRET}
 
 appTitle: "Microservicio de Trazabilidad, Arquitectura Hexagonal"
 appDescription: "API dedicado al registro y consulta de la trazabilidad de los pedidos (Order Tracing). 
