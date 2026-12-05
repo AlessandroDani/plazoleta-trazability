@@ -1,6 +1,7 @@
 package com.pragma.powerup.domain.model;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 public class Traceability {
     private final String id;
@@ -138,5 +139,19 @@ public class Traceability {
 
     public String getEmployeeEmail() {
         return employeeEmail;
+    }
+
+    public boolean belongsToClient(Long userId) {
+        return Objects.equals(this.clientId, userId);
+    }
+
+    public boolean isAuthoredBy(Long userId, RoleEnum role) {
+        if (role == RoleEnum.CLIENT) {
+            return belongsToClient(userId) && this.employeeId == null;
+        }
+        if (role == RoleEnum.EMPLOYEE) {
+            return Objects.equals(this.employeeId, userId);
+        }
+        return false;
     }
 }
