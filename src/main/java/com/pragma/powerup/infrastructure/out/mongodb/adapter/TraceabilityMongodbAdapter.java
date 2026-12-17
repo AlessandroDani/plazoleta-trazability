@@ -27,7 +27,7 @@ public class TraceabilityMongodbAdapter implements ITraceabilityPersistencePort 
 
     @Override
     public List<Traceability> getTraceability(Long orderId) {
-        return traceabilityEntityMapper.toTraceabilityList(traceabilityRepository.findByOrderId(orderId));
+        return traceabilityEntityMapper.toTraceabilityList(traceabilityRepository.findByOrderIdOrderByDateAsc(orderId));
     }
 
     @Override
