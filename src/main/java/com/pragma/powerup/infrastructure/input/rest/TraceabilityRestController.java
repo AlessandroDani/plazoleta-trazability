@@ -5,8 +5,11 @@ import com.pragma.powerup.application.dto.response.EmployeePerformanceResponseDt
 import com.pragma.powerup.application.dto.response.OrderEfficiencyResponseDto;
 import com.pragma.powerup.application.dto.response.TraceabilityResponseDto;
 import com.pragma.powerup.application.handler.ITraceabilityHandler;
+import com.pragma.powerup.infrastructure.exceptionhandler.ErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -29,8 +32,9 @@ public class TraceabilityRestController {
             description = "Obtiene la lista cronológica de eventos de estado por los que ha pasado un pedido específico. Solo el cliente dueño del pedido puede consultarla.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Historial de trazabilidad devuelto exitosamente."),
-                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido o el pedido no es tuyo."),
-                    @ApiResponse(responseCode = "404", description = "Id del pedido no encontrado.")
+                    @ApiResponse(responseCode = "401", description = "Token JWT ausente o inválido.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido o el pedido no es tuyo.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "404", description = "Id del pedido no encontrado.", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
             }
     )
     @GetMapping("/{id}")
@@ -44,7 +48,8 @@ public class TraceabilityRestController {
             description = "Calcula el tiempo promedio de gestión de pedidos por cada etapa para un restaurante específico.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Métricas de eficiencia calculadas y devueltas."),
-                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido para realizar esta accion."),
+                    @ApiResponse(responseCode = "401", description = "Token JWT ausente o inválido.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido para realizar esta accion.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
             }
     )
     @GetMapping("/eficiencia/pedidos/{restaurantId}")
@@ -58,7 +63,8 @@ public class TraceabilityRestController {
             description = "Calcula el ranking de los empleados de un restaurante en función de los pedidos completados y su eficiencia.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Ranking de empleados devuelto exitosamente."),
-                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido para realizar esta accion."),
+                    @ApiResponse(responseCode = "401", description = "Token JWT ausente o inválido.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido para realizar esta accion.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
             }
     )
     @GetMapping("/empleados/ranking/{restaurantId}")
@@ -72,8 +78,9 @@ public class TraceabilityRestController {
             description = "Registra un evento de cambio de estado de un pedido (ej. PENDIENTE -> EN_PREPARACION). El cliente solo registra trazas a su nombre y sin empleado; el empleado, trazas donde él es el empleado.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Evento de trazabilidad registrado exitosamente."),
-                    @ApiResponse(responseCode = "400", description = "Solicitud inválida. El DTO de entrada no cumple con las validaciones requeridas."),
-                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido o los datos de la traza no corresponden a tu usuario.")
+                    @ApiResponse(responseCode = "400", description = "Solicitud inválida. El DTO de entrada no cumple con las validaciones requeridas.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "401", description = "Token JWT ausente o inválido.", content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+                    @ApiResponse(responseCode = "403", description = "No tienes el rol permitido o los datos de la traza no corresponden a tu usuario.", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
             }
     )
     @PostMapping
