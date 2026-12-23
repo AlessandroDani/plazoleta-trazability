@@ -25,12 +25,6 @@ import javax.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Traduce las excepciones a un {@link ErrorResponse}. El dominio decide el tipo de error y el mensaje;
- * aquí solo se elige el código HTTP según el tipo (ADR 0005).
- * Extiende {@link ResponseEntityExceptionHandler} para que los errores propios de Spring MVC
- * (405, 415, JSON mal formado…) conserven su código y salgan con el mismo formato.
- */
 @Slf4j
 @RestControllerAdvice
 public class ControllerAdvisor extends ResponseEntityExceptionHandler {
