@@ -40,7 +40,6 @@ class TraceabilityRepositoryTest {
         mongoTemplate = new MongoTemplate(mongoClient, TEST_DATABASE);
         assumeTrue(isMongoAvailable(), "MongoDB local no disponible");
         mongoTemplate.getDb().drop();
-        // Se insertan fuera del orden cronológico a propósito: el orden de inserción no debe importar.
         mongoTemplate.insert(trace(ORDER_ID, 30, "EN_PREPARACION", "LISTO"));
         mongoTemplate.insert(trace(OTHER_ORDER_ID, 1, "NONE", "PENDIENTE"));
         mongoTemplate.insert(trace(ORDER_ID, 0, "NONE", "PENDIENTE"));
