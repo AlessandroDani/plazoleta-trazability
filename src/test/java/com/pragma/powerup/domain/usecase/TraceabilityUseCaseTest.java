@@ -1,8 +1,5 @@
 package com.pragma.powerup.domain.usecase;
 
-import com.pragma.powerup.domain.exception.ClientIsNotOrderOwnerException;
-import com.pragma.powerup.domain.exception.TraceAuthorMismatchException;
-import com.pragma.powerup.domain.exception.TraceabilityNotFoundException;
 import com.pragma.powerup.domain.model.EmployeePerformance;
 import com.pragma.powerup.domain.model.OrderEfficiency;
 import com.pragma.powerup.domain.model.RoleEnum;
@@ -20,6 +17,12 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+
+import com.pragma.powerup.domain.exception.DomainException;
+import com.pragma.powerup.domain.exception.ErrorMessage;
+import com.pragma.powerup.domain.exception.ForbiddenException;
+import com.pragma.powerup.domain.exception.NotFoundException;
+import org.junit.jupiter.api.function.Executable;
 
 import static org.hibernate.validator.internal.util.Contracts.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -76,7 +79,7 @@ class TraceabilityUseCaseTest {
     void save_ClientRegisteringTraceForAnotherClient_ThrowsTraceAuthorMismatch() {
         authenticateAs(OTHER_CLIENT_ID, RoleEnum.CLIENT);
 
-        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(sampleTraceability));
+        assertDomainError(ForbiddenException.class, ErrorMessage.TRACE_AUTHOR_MISMATCH, () -> traceabilityUseCase.save(sampleTraceability));
 
         verify(traceabilityPersistencePort, never()).save(any());
     }
@@ -86,7 +89,7 @@ class TraceabilityUseCaseTest {
         authenticateAs(SAMPLE_CLIENT_ID, RoleEnum.CLIENT);
         Traceability traceWithEmployee = employeeTrace(SAMPLE_EMPLOYEE_ID);
 
-        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(traceWithEmployee));
+        assertDomainError(ForbiddenException.class, ErrorMessage.TRACE_AUTHOR_MISMATCH, () -> traceabilityUseCase.save(traceWithEmployee));
 
         verify(traceabilityPersistencePort, never()).save(any());
     }
@@ -106,7 +109,7 @@ class TraceabilityUseCaseTest {
         authenticateAs(SAMPLE_EMPLOYEE_ID, RoleEnum.EMPLOYEE);
         Traceability traceOfOtherEmployee = employeeTrace(OTHER_EMPLOYEE_ID);
 
-        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(traceOfOtherEmployee));
+        assertDomainError(ForbiddenException.class, ErrorMessage.TRACE_AUTHOR_MISMATCH, () -> traceabilityUseCase.save(traceOfOtherEmployee));
 
         verify(traceabilityPersistencePort, never()).save(any());
     }
@@ -115,7 +118,7 @@ class TraceabilityUseCaseTest {
     void save_EmployeeRegisteringTraceWithoutEmployee_ThrowsTraceAuthorMismatch() {
         authenticateAs(SAMPLE_EMPLOYEE_ID, RoleEnum.EMPLOYEE);
 
-        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(sampleTraceability));
+        assertDomainError(ForbiddenException.class, ErrorMessage.TRACE_AUTHOR_MISMATCH, () -> traceabilityUseCase.save(sampleTraceability));
 
         verify(traceabilityPersistencePort, never()).save(any());
     }
@@ -124,7 +127,7 @@ class TraceabilityUseCaseTest {
     void save_RoleThatDoesNotRegisterTraces_ThrowsTraceAuthorMismatch() {
         authenticateAs(SAMPLE_CLIENT_ID, RoleEnum.OWNER);
 
-        assertThrows(TraceAuthorMismatchException.class, () -> traceabilityUseCase.save(sampleTraceability));
+        assertDomainError(ForbiddenException.class, ErrorMessage.TRACE_AUTHOR_MISMATCH, () -> traceabilityUseCase.save(sampleTraceability));
 
         verify(traceabilityPersistencePort, never()).save(any());
     }
@@ -147,9 +150,10 @@ class TraceabilityUseCaseTest {
     void getTraceability_throwsException_whenNotFound() {
         when(traceabilityPersistencePort.getTraceability(SAMPLE_ORDER_ID)).thenReturn(Collections.emptyList());
 
-        assertThrows(TraceabilityNotFoundException.class, () ->
+        NotFoundException exception = assertThrows(NotFoundException.class, () ->
                 traceabilityUseCase.getTraceability(SAMPLE_ORDER_ID));
-
+        assertEquals(ErrorMessage.TRACEABILITY_NOT_FOUND, exception.getError());
+        assertEquals("No se encontró ninguna traza para el pedido con id " + SAMPLE_ORDER_ID + ".", exception.getMessage());
 
         verify(traceabilityPersistencePort, times(1)).getTraceability(SAMPLE_ORDER_ID);
         verifyNoInteractions(tokenPort);
@@ -161,7 +165,7 @@ class TraceabilityUseCaseTest {
         when(traceabilityPersistencePort.getTraceability(SAMPLE_ORDER_ID)).thenReturn(traces);
         when(tokenPort.getUserId()).thenReturn(OTHER_CLIENT_ID);
 
-        assertThrows(ClientIsNotOrderOwnerException.class, () ->
+        assertDomainError(ForbiddenException.class, ErrorMessage.CLIENT_IS_NOT_ORDER_OWNER, () ->
                 traceabilityUseCase.getTraceability(SAMPLE_ORDER_ID));
     }
 
@@ -210,5 +214,10 @@ class TraceabilityUseCaseTest {
                 .employeeId(employeeId)
                 .employeeEmail("empleado@mail.com")
                 .build();
+    }
+
+    private void assertDomainError(Class<? extends DomainException> type, ErrorMessage error, Executable executable) {
+        DomainException exception = assertThrows(type, executable);
+        assertEquals(error, exception.getError());
     }
 }

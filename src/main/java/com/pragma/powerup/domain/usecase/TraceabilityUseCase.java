@@ -1,9 +1,9 @@
 package com.pragma.powerup.domain.usecase;
 
 import com.pragma.powerup.domain.api.ITraceabilityServicePort;
-import com.pragma.powerup.domain.exception.ClientIsNotOrderOwnerException;
-import com.pragma.powerup.domain.exception.TraceAuthorMismatchException;
-import com.pragma.powerup.domain.exception.TraceabilityNotFoundException;
+import com.pragma.powerup.domain.exception.ErrorMessage;
+import com.pragma.powerup.domain.exception.ForbiddenException;
+import com.pragma.powerup.domain.exception.NotFoundException;
 import com.pragma.powerup.domain.model.EmployeePerformance;
 import com.pragma.powerup.domain.model.OrderEfficiency;
 import com.pragma.powerup.domain.model.Traceability;
@@ -24,7 +24,7 @@ public class TraceabilityUseCase implements ITraceabilityServicePort {
     @Override
     public void save(Traceability traceability) {
         if (!traceability.isAuthoredBy(tokenPort.getUserId(), tokenPort.getUserRole())) {
-            throw new TraceAuthorMismatchException();
+            throw new ForbiddenException(ErrorMessage.TRACE_AUTHOR_MISMATCH);
         }
         traceabilityPersistencePort.save(traceability);
     }
@@ -32,10 +32,10 @@ public class TraceabilityUseCase implements ITraceabilityServicePort {
     @Override
     public List<Traceability> getTraceability(Long orderId) {
         List<Traceability> traceability = traceabilityPersistencePort.getTraceability(orderId);
-        if (traceability.isEmpty()) throw new TraceabilityNotFoundException();
+        if (traceability.isEmpty()) throw new NotFoundException(ErrorMessage.TRACEABILITY_NOT_FOUND, orderId);
         Long userId = tokenPort.getUserId();
         if (!traceability.stream().allMatch(trace -> trace.belongsToClient(userId))) {
-            throw new ClientIsNotOrderOwnerException();
+            throw new ForbiddenException(ErrorMessage.CLIENT_IS_NOT_ORDER_OWNER);
         }
         return traceability;
     }
